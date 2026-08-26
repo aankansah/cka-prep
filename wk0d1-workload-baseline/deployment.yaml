@@ -19,22 +19,22 @@ spec:
     spec:
       containers:
         - name: nginx-app
-          image: python:3.13-alpine
-          command: ["python", "-m", "http.server", "8080"]
+          image: nginx:alpine
           ports:
-            - containerPort: 8080
+            - containerPort: 80
           resources:
             requests:
               cpu: 50m
               memory: 64Mi
             limits:
               cpu: 200m
-              memory: 128Mi
+              memory: 128Mi9
+
           livenessProbe:
             httpGet:
               path: "/"
-              port: 8080
+              port: 80
           readinessProbe:
             httpGet:
               path: "/"
-              port: 8080
+              port: 80
